@@ -1,0 +1,292 @@
+@import url('popup.css');
+
+/* ======= Page ======= */
+.create-quiz-page {
+  margin: 30px auto 0 auto;
+  width: 100%;
+  max-width: 1200px;
+  padding: 40px;
+  border-radius: 40px;
+  background: #ffdba9;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+}
+
+/* ======= Form ======= */
+.create-quiz-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.disponibilite {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+}
+
+.disponibilite select {
+    max-width: 320px;
+}
+
+.disponibilite .dispo-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.disponibilite .friend-search {
+    background: #0ab1bd;
+    padding: 20px;
+    border-radius: 50px;
+    color: white;
+    border: none;
+    font-size: 20px;
+    width: 100%;
+    max-width: 320px;
+    box-sizing: border-box;
+}
+
+.disponibilite .friend-search::placeholder {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.disponibilite .ami-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+}
+
+.disponibilite .ami-list[hidden] {
+    display: none !important;
+}
+
+.disponibilite .friends[hidden] {
+    display: none !important;
+}
+
+.disponibilite .friends {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #7fc9d4;
+    background: linear-gradient(180deg, #eefaff 0%, #d9f2f8 100%);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.disponibilite .friends:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(120, 88, 38, 0.16);
+}
+
+.disponibilite .friends input {
+    width: 18px;
+    height: 18px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid rgba(10, 177, 189, 0.65);
+    border-radius: 5px;
+    background: rgba(10, 177, 189, 0.15);
+    position: relative;
+    cursor: pointer;
+}
+
+.disponibilite .friends input:checked {
+    background: rgba(10, 177, 189, 0.72);
+    border-color: rgba(10, 177, 189, 0.9);
+}
+
+.disponibilite .friends input:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.disponibilite .friends input:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.disponibilite .friends:has(input:disabled) {
+    cursor: not-allowed;
+    border-color: #c6ccd0;
+    background: linear-gradient(180deg, #eceff1 0%, #dfe4e7 100%);
+    box-shadow: none;
+    color: #7a8489;
+    opacity: 1;
+    filter: grayscale(100%);
+}
+
+.disponibilite .friends:has(input:disabled):hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.parametres .form-group {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ======= Questions ======= */
+.questions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ======= Nouvelle grille Quiz ======= */
+.newQuiz {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+/* Placement des éléments */
+.newQuiz .question {
+  grid-column: 1 / 2;
+}
+
+.newQuiz .questionInput {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+.newQuiz .checkbox {
+  justify-self: center;
+}
+
+.question-buttons {
+  grid-column: 2 / 4;
+  display: flex;
+  gap: 10px;
+}
+
+.newQuiz > .validite {
+  grid-row: 1 / 2;
+  grid-column: 3 / 4;
+}
+
+/* ======= Ami List & erreurs ======= */
+.ami-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.erreur {
+  color: red;
+  font-weight: bold;
+}
+
+/* ======= Responsive ======= */
+@media (max-width: 1024px) {
+  .newQuiz {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  .question-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 850px) {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  .create-quiz-page {
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+  }
+  .newQuiz {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .question-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .newQuiz > .validite {
+    grid-column: 1 / 2;
+    grid-row: auto;
+    justify-self: start;
+  }
+  select#disponibilite {
+    width: 400px;
+  }
+  h2.validite{
+    display: none;
+  }
+  .responseInput::after{
+    position: absolute;
+    top: 100px;
+    left: 120px;
+    font-size: large;
+    content: "Réponse valide ?";
+    font-weight: bold;
+    z-index: 1000;
+  }
+  .newQuiz svg{
+    margin-top: 40px;
+    width: 125px;
+  }
+}
+
+@media (max-width: 480px) {
+  .create-quiz-page {
+    padding: 15px;
+  }
+  .question-buttons button {
+    font-size: 0.9rem;
+    padding: 10px 15px;
+  }
+  .newQuiz {
+    gap: 10px;
+  }
+  .responseInput::after{
+    left:50px
+  }
+  select#disponibilite{
+    width: 200px;
+  }
+}
+
+
+
+
+
+
+.disponibilite .no-content {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    font-size: 1.1em;
+    opacity: 0.8;
+    font-style: italic;
+}
+
